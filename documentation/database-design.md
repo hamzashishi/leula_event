@@ -1,0 +1,16 @@
+# Database design (MySQL, utf8mb4)
+
+User(phone unique, email unique null, role, organization FK null, is_active, deleted_at)
+LoginCode(user, code_hash, expires_at, attempts, used_at)
+Organization(name, status)
+Package(code unique: basic/lite/standard/premium, limits, features JSON)
+EventPackage(event 1-1, package, valid_until, status, assigned_by)
+Event(organization, title, category, date, status, ...)
+Gate(event, name) unique(event,name)
+EventStaff(event, user, gate) unique(event,user)
+Guest(event, full_name, phone null, category) unique(event,phone)
+Invitation(guest 1-1, event, number unique, token unique, status, checked_in_at)
+SequenceCounter(key unique, value)   -- locked row that hands out invitation numbers
+CheckIn(invitation 1-1, event, gate, staff, checked_in_at, method, offline)
+CheckInAttempt(event, invitation null, staff, raw_value, method, result, client_id) unique(staff,client_id)
+AuditLog(actor, organization, action, summary, target, metadata, created_at)

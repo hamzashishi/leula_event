@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Leula Event",
+    "slug": "leula-event",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "co.leula.event"
+    },
+    "android": {
+      "package": "co.leula.event",
+      "permissions": [
+        "CAMERA",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Leula Event uses the camera to scan guests' QR codes at the gate."
+        }
+      ],
+      "expo-secure-store",
+      "expo-asset"
+    ]
+  }
+}
